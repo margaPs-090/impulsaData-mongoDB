@@ -1,9 +1,12 @@
+import os
 from pymongo import MongoClient
+from dotenv import load_dotenv
 
 # ---------------------------------------------------------------
-# CONEXIÓN (contenedor Docker en local)
+# CONEXIÓN (MongoDB Atlas, datos leídos del archivo .env)
 # ---------------------------------------------------------------
-cliente = MongoClient("mongodb://admin:password@localhost:27017/")
+load_dotenv()
+cliente = MongoClient(os.getenv("MONGO_URI"))
 bd = cliente["impulsadata"]
 
 usuarios = bd["usuarios"]
@@ -124,10 +127,10 @@ def op2():
 
 
 def op3():
-    r = usuarios.update_one({"nombre": "Laura Gómez"},
+    r = usuarios.update_one({"nombre": "Ana Ruiz"},
                             {"$set": {"telefono": "699999999"}})
     print(f"\n>>> Encontrados: {r.matched_count} | Modificados: {r.modified_count}")
-    mostrar("Usuario después de actualizar", usuarios.find({"nombre": "Laura Gómez"}))
+    mostrar("Usuario después de actualizar", usuarios.find({"nombre": "Ana Ruiz"}))
 
 
 def op4():
